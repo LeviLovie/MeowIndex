@@ -233,7 +233,9 @@ export default function App() {
               </Show>
 
               {/* Modification date */}
-              <span class="text-right basis-30 select-none <sm:hidden">{moment(f.mtime).fromNow()}</span>
+              <span class="text-right basis-30 select-none <sm:hidden">
+                {moment(f.mtime).unix() <= 1 ? "—" : moment(f.mtime).fromNow()}
+              </span>
             </a>
           }</InfiniteScroll>
         </div>
